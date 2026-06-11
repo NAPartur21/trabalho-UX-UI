@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AutoCare — Manutenção do seu carro, sem complicação</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --black:#0c0c0c;--white:#f4f3ef;--orange:#e8500a;--orange2:#ff7a3c;
+      --grey:#181818;--card:#141414;--muted:#6b6b6b;--border:rgba(255,255,255,0.07);
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;background:rgba(12,12,12,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+    .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;letter-spacing:-.03em}
+    .logo span{color:var(--orange)}
+    .nav-links{display:flex;gap:2rem;list-style:none}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s}
+    .nav-links a:hover{color:var(--white)}
+    .nav-cta{background:var(--orange);color:#fff;border:none;padding:10px 22px;border-radius:100px;font-size:.875rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s,transform .15s}
+    .nav-cta:hover{background:var(--orange2);transform:translateY(-1px)}
+
+    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:160px 5vw 80px;position:relative;overflow:hidden}
+    .hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 65% 55% at 75% 50%,rgba(232,80,10,.13) 0%,transparent 65%),radial-gradient(ellipse 35% 35% at 5% 85%,rgba(232,80,10,.05) 0%,transparent 60%)}
+    .badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(232,80,10,.12);border:1px solid rgba(232,80,10,.3);color:var(--orange);font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:100px;margin-bottom:1.8rem;position:relative;z-index:1}
+    .badge-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+    .hero h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,7.5vw,6.5rem);font-weight:800;line-height:1.0;letter-spacing:-.04em;max-width:12ch;position:relative;z-index:1}
+    .hero h1 .outline{-webkit-text-stroke:1.5px var(--orange);color:transparent}
+    .hero-sub{margin-top:1.8rem;font-size:1.1rem;color:var(--muted);max-width:46ch;line-height:1.75;position:relative;z-index:1}
+    .hero-actions{margin-top:2.5rem;display:flex;gap:1rem;align-items:center;position:relative;z-index:1}
+    .btn-primary{background:var(--orange);color:#fff;border:none;padding:15px 34px;border-radius:100px;font-size:1rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s,transform .15s}
+    .btn-primary:hover{background:var(--orange2);transform:translateY(-2px)}
+    .btn-secondary{background:transparent;color:var(--muted);border:1px solid var(--border);padding:15px 28px;border-radius:100px;font-size:1rem;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:color .2s,border-color .2s}
+    .btn-secondary:hover{color:var(--white);border-color:rgba(255,255,255,.2)}
+    .hero-note{position:relative;z-index:1;margin-top:1.2rem;font-size:.78rem;color:var(--muted)}
+
+    .hero-phone{position:absolute;right:5vw;top:50%;transform:translateY(-50%);width:280px;z-index:1}
+    .phone-frame{background:#1a1a1a;border:2px solid #2e2e2e;border-radius:40px;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04)}
+    .phone-screen{background:#111;border-radius:30px;overflow:hidden;aspect-ratio:9/19.5;display:flex;flex-direction:column}
+    .phone-status{background:#111;padding:14px 20px 8px;display:flex;justify-content:space-between;align-items:center;font-size:.6rem;color:var(--muted)}
+    .phone-body{flex:1;padding:12px 16px;overflow:hidden}
+    .phone-greeting{font-size:.6rem;color:var(--muted)}
+    .phone-title{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;margin:2px 0 12px}
+    .phone-alert{background:rgba(232,80,10,.15);border:1px solid rgba(232,80,10,.3);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .alert-icon{font-size:.85rem}
+    .alert-text{font-size:.6rem;line-height:1.4}
+    .alert-text strong{color:var(--orange);display:block;font-size:.62rem}
+    .phone-cards{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+    .phone-card{background:#1c1c1c;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+    .pc-label{font-size:.58rem;color:var(--muted)}
+    .pc-val{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700}
+    .pc-val.ok{color:#4ade80}.pc-val.warn{color:var(--orange)}
+    .phone-nav{background:#1a1a1a;border-top:1px solid #2e2e2e;padding:10px 16px 6px;display:flex;justify-content:space-around}
+    .phone-nav-item{font-size:.55rem;color:var(--muted);text-align:center}
+    .phone-nav-item.active{color:var(--orange)}
+    .phone-nav-icon{font-size:.85rem;margin-bottom:2px}
+
+    .social-proof{padding:40px 5vw;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:3rem;overflow:hidden}
+    .proof-label{font-size:.72rem;color:var(--muted);white-space:nowrap;text-transform:uppercase;letter-spacing:.1em}
+    .proof-stars{color:var(--orange);font-size:.9rem;letter-spacing:.1rem}
+    .proof-stat{text-align:center}
+    .proof-num{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800}
+    .proof-num span{color:var(--orange)}
+    .proof-desc{font-size:.72rem;color:var(--muted)}
+    .proof-divider{width:1px;height:40px;background:var(--border)}
+
+    #funcionalidades{padding:110px 5vw}
+    .section-label{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:.8rem}
+    .section-h{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;line-height:1.1;letter-spacing:-.03em}
+    .section-p{margin-top:.8rem;color:var(--muted);max-width:50ch;line-height:1.7}
+
+    .features-grid{margin-top:4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--border)}
+    .feat{background:var(--card);padding:2.5rem 2rem;border:1px solid var(--border);position:relative;overflow:hidden;transition:background .25s}
+    .feat::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 0% 0%,rgba(232,80,10,.07),transparent);opacity:0;transition:opacity .3s}
+    .feat:hover{background:#1a1a1a}
+    .feat:hover::after{opacity:1}
+    .feat-icon{font-size:2rem;margin-bottom:1.2rem;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;background:rgba(232,80,10,.1);border-radius:14px}
+    .feat-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.6rem}
+    .feat-desc{font-size:.875rem;color:var(--muted);line-height:1.65}
+    .feat-tag{display:inline-block;margin-top:1rem;font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);background:rgba(232,80,10,.1);padding:3px 10px;border-radius:100px}
+
+    #agendamento{padding:110px 5vw;background:var(--grey);display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+    .feature-visual{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;overflow:hidden}
+    .sched-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+    .sched-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem}
+    .sched-badge{font-size:.65rem;font-weight:600;background:rgba(232,80,10,.15);color:var(--orange);padding:3px 10px;border-radius:100px}
+    .oficina-card{background:#1e1e1e;border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);cursor:pointer;transition:border-color .2s}
+    .oficina-card:hover{border-color:rgba(232,80,10,.4)}
+    .oficina-card.selected{border-color:var(--orange);background:rgba(232,80,10,.07)}
+    .of-name{font-weight:600;font-size:.85rem}
+    .of-info{font-size:.72rem;color:var(--muted);margin-top:2px}
+    .of-price{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--orange)}
+    .sched-btn{width:100%;margin-top:1rem;background:var(--orange);color:#fff;border:none;padding:13px;border-radius:10px;font-weight:600;font-size:.9rem;cursor:pointer;font-family:'Inter',sans-serif}
+
+    #historico{padding:110px 5vw;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+    .hist-visual{display:flex;flex-direction:column;gap:10px}
+    .hist-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:1rem}
+    .hist-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+    .hist-dot.done{background:#4ade80}.hist-dot.soon{background:var(--orange)}.hist-dot.ok{background:#60a5fa}
+    .hist-info{flex:1}
+    .hist-service{font-weight:600;font-size:.875rem}
+    .hist-date{font-size:.72rem;color:var(--muted);margin-top:2px}
+    .hist-km{font-size:.78rem;color:var(--muted)}
+
+    #notificacoes{padding:110px 5vw;background:var(--grey);display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+    .notif-visual{display:flex;flex-direction:column;gap:12px}
+    .notif{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;transition:border-color .2s}
+    .notif:hover{border-color:rgba(232,80,10,.3)}
+    .notif-icon{font-size:1.2rem;flex-shrink:0}
+    .notif-title{font-weight:600;font-size:.875rem}
+    .notif-msg{font-size:.78rem;color:var(--muted);line-height:1.5;margin-top:2px}
+    .notif-time{font-size:.68rem;color:var(--muted);margin-top:6px}
+    .notif.urgent{border-color:rgba(232,80,10,.4);background:rgba(232,80,10,.04)}
+
+    #oficinas{padding:110px 5vw;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+    .map-placeholder{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;position:relative;overflow:hidden;min-height:340px}
+    .map-bg{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,.03) 39px,rgba(255,255,255,.03) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,.03) 39px,rgba(255,255,255,.03) 40px)}
+    .map-pin{position:absolute;font-size:1.4rem;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 6px rgba(232,80,10,.5))}
+    .map-pin.you{font-size:1rem}
+    .map-info{position:absolute;bottom:1rem;left:1rem;right:1rem;background:rgba(20,20,20,.95);border:1px solid var(--border);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+    .mi-name{font-weight:600;font-size:.85rem}
+    .mi-dist{font-size:.72rem;color:var(--muted)}
+    .mi-btn{background:var(--orange);color:#fff;border:none;padding:7px 16px;border-radius:8px;font-size:.75rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
+
+    #cta{padding:140px 5vw;text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--border)}
+    #cta .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(232,80,10,.12),transparent 65%)}
+    #cta h2{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,4.5rem);font-weight:800;line-height:1.05;letter-spacing:-.04em;position:relative;z-index:1}
+    #cta p{color:var(--muted);max-width:48ch;margin:1.2rem auto 0;font-size:1.05rem;line-height:1.7;position:relative;z-index:1}
+    .cta-actions{margin-top:2.5rem;display:flex;justify-content:center;gap:1rem;position:relative;z-index:1}
+    .store-btn{display:flex;align-items:center;gap:.7rem;background:#1e1e1e;border:1px solid var(--border);padding:12px 22px;border-radius:12px;cursor:pointer;transition:border-color .2s,background .2s}
+    .store-btn:hover{border-color:rgba(232,80,10,.4);background:#222}
+    .store-icon{font-size:1.5rem}
+    .store-text{text-align:left}
+    .store-sub{font-size:.6rem;color:var(--muted);display:block}
+    .store-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem}
+
+    footer{background:#080808;border-top:1px solid var(--border);padding:2rem 5vw;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted)}
+    .footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--white)}
+    .footer-logo span{color:var(--orange)}
+
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:none}
+    .reveal-left{opacity:0;transform:translateX(-30px);transition:opacity .65s ease,transform .65s ease}
+    .reveal-left.visible{opacity:1;transform:none}
+    .reveal-right{opacity:0;transform:translateX(30px);transition:opacity .65s ease,transform .65s ease}
+    .reveal-right.visible{opacity:1;transform:none}
+
+    @media(max-width:960px){
+      .hero-phone{display:none}
+      .features-grid{grid-template-columns:1fr}
+      #agendamento,#historico,#notificacoes,#oficinas{grid-template-columns:1fr;gap:3rem}
+      .nav-links{display:none}
+      .social-proof{gap:1.5rem;flex-wrap:wrap}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Auto<span>Care</span></div>
+  <ul class="nav-links">
+    <li><a href="#funcionalidades">Funcionalidades</a></li>
+    <li><a href="#agendamento">Agendamento</a></li>
+    <li><a href="#oficinas">Oficinas</a></li>
+    <li><a href="#historico">Histórico</a></li>
+  </ul>
+  <button class="nav-cta">Baixar grátis</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="badge"><span class="badge-dot"></span>Disponível para iOS e Android</div>
+  <h1>Seu carro em<br/><span class="outline">dia.</span><br/>Sempre.</h1>
+  <p class="hero-sub">AutoCare avisa quando fazer a revisão, encontra as melhores oficinas perto de você e guarda todo o histórico do seu veículo — sem você precisar lembrar de nada.</p>
+  <div class="hero-actions">
+    <button class="btn-primary">Baixar grátis</button>
+    <button class="btn-secondary" onclick="document.getElementById('funcionalidades').scrollIntoView({behavior:'smooth'})">Ver funcionalidades ↓</button>
+  </div>
+  <p class="hero-note">Grátis para sempre · Sem cartão de crédito</p>
+  <div class="hero-phone">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="phone-status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="phone-body">
+          <div class="phone-greeting">Bom dia, Lucas 👋</div>
+          <div class="phone-title">Seu Civic 2020</div>
+          <div class="phone-alert">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-text"><strong>Troca de óleo em 3 dias</strong>Agende antes que passe do prazo</div>
+          </div>
+          <div class="phone-cards">
+            <div class="phone-card"><div><div class="pc-label">Quilometragem</div><div class="pc-val">48.230 km</div></div></div>
+            <div class="phone-card"><div><div class="pc-label">Próx. revisão</div><div class="pc-val warn">12 dias</div></div></div>
+            <div class="phone-card"><div><div class="pc-label">Pneus</div><div class="pc-val ok">OK</div></div></div>
+          </div>
+        </div>
+        <div class="phone-nav">
+          <div class="phone-nav-item active"><div class="phone-nav-icon">🏠</div>Home</div>
+          <div class="phone-nav-item"><div class="phone-nav-icon">🔧</div>Manutenção</div>
+          <div class="phone-nav-item"><div class="phone-nav-icon">📍</div>Oficinas</div>
+          <div class="phone-nav-item"><div class="phone-nav-icon">👤</div>Perfil</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="social-proof">
+  <span class="proof-label">Avaliação dos usuários</span>
+  <span class="proof-stars">★★★★★</span>
+  <div class="proof-divider"></div>
+  <div class="proof-stat"><div class="proof-num">50<span>k+</span></div><div class="proof-desc">downloads</div></div>
+  <div class="proof-divider"></div>
+  <div class="proof-stat"><div class="proof-num">4<span>.8</span></div><div class="proof-desc">nota na App Store</div></div>
+  <div class="proof-divider"></div>
+  <div class="proof-stat"><div class="proof-num">98<span>%</span></div><div class="proof-desc">não perdem revisões</div></div>
+</div>
+
+<section id="funcionalidades">
+  <div class="reveal">
+    <p class="section-label">O que o AutoCare faz</p>
+    <h2 class="section-h">Tudo que seu carro precisa,<br/>num único app.</h2>
+    <p class="section-p">Você não precisa ser mecânico para cuidar bem do seu carro. O AutoCare faz o trabalho por você.</p>
+  </div>
+  <div class="features-grid reveal">
+    <div class="feat">
+      <div class="feat-icon">🔔</div>
+      <div class="feat-name">Alertas de manutenção</div>
+      <div class="feat-desc">Receba notificações antes que qualquer revisão expire. O app analisa o modelo e a quilometragem do seu carro e te avisa na hora certa.</div>
+      <span class="feat-tag">Essencial</span>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📅</div>
+      <div class="feat-name">Agendamento direto</div>
+      <div class="feat-desc">Escolha uma oficina parceira, veja a disponibilidade e agende o serviço sem precisar ligar para ninguém. Tudo pelo app.</div>
+      <span class="feat-tag">Essencial</span>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📋</div>
+      <div class="feat-name">Histórico completo</div>
+      <div class="feat-desc">Todo serviço feito no seu carro fica registrado e organizado. Na hora de vender ou levar em outra oficina, você tem tudo na mão.</div>
+      <span class="feat-tag">Essencial</span>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🔍</div>
+      <div class="feat-name">Busca de oficinas</div>
+      <div class="feat-desc">Encontre oficinas parceiras próximas de você, veja avaliações e compare preços antes de fechar qualquer serviço.</div>
+      <span class="feat-tag">Serviços</span>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">💰</div>
+      <div class="feat-name">Comparação de preços</div>
+      <div class="feat-desc">Sem surpresas na hora de pagar. Veja e compare os preços das oficinas parceiras antes de decidir onde deixar seu carro.</div>
+      <span class="feat-tag">Serviços</span>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🚗</div>
+      <div class="feat-name">Perfil do veículo</div>
+      <div class="feat-desc">Cadastre modelo, ano e quilometragem. O AutoCare usa essas informações para gerar previsões personalizadas para o seu carro.</div>
+      <span class="feat-tag">Veículo</span>
+    </div>
+  </div>
+</section>
+
+<section id="agendamento">
+  <div class="reveal-left">
+    <p class="section-label">Agendamento</p>
+    <h2 class="section-h">Marque um serviço em menos de 1 minuto.</h2>
+    <p class="section-p">Escolha o serviço, veja as oficinas disponíveis, compare preços e confirme. Sem ligação, sem espera.</p>
+  </div>
+  <div class="reveal-right">
+    <div class="feature-visual">
+      <div class="sched-header">
+        <div class="sched-title">Troca de óleo</div>
+        <div class="sched-badge">3 oficinas disponíveis</div>
+      </div>
+      <div class="oficina-card selected">
+        <div><div class="of-name">Auto Center São Paulo</div><div class="of-info">1,2 km · ★ 4.9 · Disponível hoje</div></div>
+        <div class="of-price">R$ 89</div>
+      </div>
+      <div class="oficina-card">
+        <div><div class="of-name">Mecânica do João</div><div class="of-info">2,8 km · ★ 4.7 · Disponível amanhã</div></div>
+        <div class="of-price">R$ 75</div>
+      </div>
+      <div class="oficina-card">
+        <div><div class="of-name">Rápido Service</div><div class="of-info">3,5 km · ★ 4.5 · Disponível hoje</div></div>
+        <div class="of-price">R$ 95</div>
+      </div>
+      <button class="sched-btn">Confirmar agendamento →</button>
+    </div>
+  </div>
+</section>
+
+<section id="historico">
+  <div class="hist-visual reveal-left">
+    <div class="hist-item">
+      <div class="hist-dot done"></div>
+      <div class="hist-info"><div class="hist-service">Troca de óleo e filtro</div><div class="hist-date">15 de março de 2025 · Auto Center SP</div></div>
+      <div class="hist-km">45.000 km</div>
+    </div>
+    <div class="hist-item">
+      <div class="hist-dot done"></div>
+      <div class="hist-info"><div class="hist-service">Alinhamento e balanceamento</div><div class="hist-date">02 de janeiro de 2025 · Mecânica do João</div></div>
+      <div class="hist-km">42.300 km</div>
+    </div>
+    <div class="hist-item">
+      <div class="hist-dot done"></div>
+      <div class="hist-info"><div class="hist-service">Revisão dos freios</div><div class="hist-date">10 de outubro de 2024 · Rápido Service</div></div>
+      <div class="hist-km">38.900 km</div>
+    </div>
+    <div class="hist-item" style="border:1px solid rgba(232,80,10,.35);background:rgba(232,80,10,.04)">
+      <div class="hist-dot soon"></div>
+      <div class="hist-info"><div class="hist-service" style="color:var(--orange)">Próx: Troca de correia dentada</div><div class="hist-date">Prevista para julho de 2025</div></div>
+      <div class="hist-km">50.000 km</div>
+    </div>
+  </div>
+  <div class="reveal-right">
+    <p class="section-label">Histórico de manutenções</p>
+    <h2 class="section-h">Tudo registrado. Nada esquecido.</h2>
+    <p class="section-p">Cada serviço realizado fica salvo automaticamente. Na hora de vender o carro ou visitar uma nova oficina, você tem o histórico completo com um toque.</p>
+  </div>
+</section>
+
+<section id="notificacoes">
+  <div class="reveal-left">
+    <p class="section-label">Notificações</p>
+    <h2 class="section-h">Nunca mais seja pego de surpresa.</h2>
+    <p class="section-p">O AutoCare monitora o estado do seu carro em segundo plano e te avisa antes de qualquer manutenção ficar atrasada — assim você se planeja sem estresse.</p>
+  </div>
+  <div class="notif-visual reveal-right">
+    <div class="notif urgent">
+      <div class="notif-icon">🚨</div>
+      <div class="notif-body">
+        <div class="notif-title">Troca de óleo urgente</div>
+        <div class="notif-msg">Seu Civic 2020 está 500 km acima do prazo recomendado. Agende agora para evitar danos ao motor.</div>
+        <div class="notif-time">Agora</div>
+      </div>
+    </div>
+    <div class="notif">
+      <div class="notif-icon">🔔</div>
+      <div class="notif-body">
+        <div class="notif-title">Revisão em 7 dias</div>
+        <div class="notif-msg">A revisão dos 50.000 km está chegando. Já encontramos 3 oficinas disponíveis perto de você.</div>
+        <div class="notif-time">Hoje, 9:00</div>
+      </div>
+    </div>
+    <div class="notif">
+      <div class="notif-icon">✅</div>
+      <div class="notif-body">
+        <div class="notif-title">Agendamento confirmado</div>
+        <div class="notif-msg">Troca de óleo confirmada para amanhã às 10h na Auto Center São Paulo.</div>
+        <div class="notif-time">Ontem, 14:32</div>
+      </div>
+    </div>
+    <div class="notif">
+      <div class="notif-icon">💰</div>
+      <div class="notif-body">
+        <div class="notif-title">Preço melhor encontrado</div>
+        <div class="notif-msg">A Mecânica do João está oferecendo o alinhamento R$ 20 mais barato que a média da região.</div>
+        <div class="notif-time">2 dias atrás</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="oficinas">
+  <div class="reveal-left">
+    <p class="section-label">Busca de oficinas</p>
+    <h2 class="section-h">As melhores oficinas,<br/>perto de você.</h2>
+    <p class="section-p">Chega de indicação às cegas. O AutoCare mostra oficinas parceiras próximas com avaliações reais e preços transparentes antes do serviço.</p>
+  </div>
+  <div class="reveal-right">
+    <div class="map-placeholder">
+      <div class="map-bg"></div>
+      <div class="map-pin" style="top:35%;left:50%">📍</div>
+      <div class="map-pin" style="top:25%;left:65%">🔧</div>
+      <div class="map-pin" style="top:55%;left:35%">🔧</div>
+      <div class="map-pin" style="top:40%;left:75%">🔧</div>
+      <div class="map-pin you" style="top:50%;left:52%">📱</div>
+      <div class="map-info">
+        <div><div class="mi-name">Auto Center São Paulo</div><div class="mi-dist">1,2 km · ★ 4.9 · Aberto agora</div></div>
+        <button class="mi-btn">Agendar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="glow"></div>
+  <h2>Baixe grátis e coloque seu carro em dia agora.</h2>
+  <p>Cadastre seu veículo em menos de 2 minutos e nunca mais perca uma manutenção importante.</p>
+  <div class="cta-actions">
+    <div class="store-btn">
+      <div class="store-icon">🍎</div>
+      <div class="store-text"><span class="store-sub">Baixar na</span><span class="store-name">App Store</span></div>
+    </div>
+    <div class="store-btn">
+      <div class="store-icon">▶️</div>
+      <div class="store-text"><span class="store-sub">Disponível no</span><span class="store-name">Google Play</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Auto<span>Care</span></div>
+  <div>© 2025 AutoCare · Todos os direitos reservados</div>
+  <div>Política de privacidade · Termos de uso</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(e => {
+    e.forEach(el => { if(el.isIntersecting) el.target.classList.add('visible'); });
+  }, {threshold:.1});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
